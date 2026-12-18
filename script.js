@@ -15,6 +15,10 @@ const nav = document.querySelector(".nav");
 const progress = document.querySelector(".progress");
 const timelineWrap = document.querySelector(".timeline-wrap");
 const timelineItems = timelineWrap ? [...timelineWrap.querySelectorAll("li")] : [];
+// Parallax gambar proyek: hanya desktop dengan pointer halus, tanpa reduced motion
+const projectMedia = [...document.querySelectorAll(".project__media")];
+const parallaxMQ = window.matchMedia("(min-width: 861px) and (hover: hover) and (pointer: fine)");
+const PARALLAX = 16; // px, geser maksimal ke atas/bawah
 
 let ticking = false;
 function update() {
@@ -36,6 +40,16 @@ function update() {
       li.classList.toggle("is-active", li.getBoundingClientRect().top + 36 <= line);
     });
   }
+
+  const parallaxOn = parallaxMQ.matches && !reduceMotion.matches;
+  projectMedia.forEach((m) => {
+    if (!parallaxOn) return m.style.removeProperty("--py");
+    // Ukur dari kartu proyek (tidak ikut bergeser), bukan dari gambarnya sendiri
+    const r = m.parentElement.getBoundingClientRect();
+    if (r.bottom < -100 || r.top > vh + 100) return;
+    const p = Math.min(Math.max((r.top + r.height / 2 - vh / 2) / vh, -1), 1);
+    m.style.setProperty("--py", `${(p * PARALLAX).toFixed(2)}px`);
+  });
 }
 function onScroll() {
   if (!ticking) {
@@ -194,6 +208,14 @@ document.getElementById("contact-form").addEventListener("submit", (e) => {
 
   function render() {
     card.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${r.toFixed(2)}deg) scale(${s.toFixed(3)})`;
+    // Bayangan: cahaya dari atas. Makin diangkat (scale) atau ditarik ke atas, bayangan makin jauh & lebar.
+    // Offset dihitung di arah dunia lalu diputar balik, jadi bayangan tetap jatuh ke bawah saat kartu miring.
+    const lift = Math.max(0, (s - 1) * 260) + Math.max(0, -y) * 0.06;
+    const wx = clamp(x * 0.035, -10, 10), wy = 12 + lift;
+    const rad = r / DEG, cos = Math.cos(rad), sin = Math.sin(rad);
+    card.style.setProperty("--sx", `${(wx * cos + wy * sin).toFixed(2)}px`);
+    card.style.setProperty("--sy", `${(-wx * sin + wy * cos).toFixed(2)}px`);
+    card.style.setProperty("--sb", `${(28 + lift * 1.6).toFixed(1)}px`);
     const d = strapPath();
     paths.forEach((p) => p.setAttribute("d", d));
   }
@@ -279,4 +301,52 @@ document.getElementById("contact-form").addEventListener("submit", (e) => {
 
   new ResizeObserver(measure).observe(stage);
   measure();
+})();
+
+// ----- Text reveal: kata demi kata muncul dari balik masker -----
+// Teks tetap utuh untuk pembaca layar; spasi asli tidak diubah.
+(() => {
+  if (reduceMotion.matches) return;
+  const ids = ["about-title", "work-title", "journey-title", "edu-title", "contact-title"];
+  ids.forEach((id) => {
+    const h = document.getElementById(id);
+    if (!h || h.children.length) return;
+    const words = h.textContent.trim().split(/\s+/);
+    h.textContent = "";
+    words.forEach((word, i) => {
+      const outer = document.createElement("span");
+      outer.className = "tr__w";
+      const inner = document.createElement("span");
+      inner.className = "tr__i";
+      inner.style.setProperty("--w", i);
+      inner.textContent = word;
+      outer.appendChild(inner);
+      h.appendChild(outer);
+      if (i < words.length - 1) h.appendChild(document.createTextNode(" "));
+    });
+    h.classList.add("tr");
+  });
+})();
+
+// ----- Magnetic CTA: hanya mouse/trackpad, geser maksimal beberapa piksel -----
+(() => {
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const MAX_X = 6, MAX_Y = 4;
+  document.querySelectorAll(".hero__cta .btn, .nav__menu > .btn, .form .btn").forEach((btn) => {
+    btn.classList.add("magnet");
+    btn.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse" || !fine.matches || reduceMotion.matches) return;
+      const r = btn.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+      const dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+      btn.classList.add("is-pulling");
+      btn.style.setProperty("--mx", `${(Math.max(-1, Math.min(1, dx)) * MAX_X).toFixed(2)}px`);
+      btn.style.setProperty("--my", `${(Math.max(-1, Math.min(1, dy)) * MAX_Y).toFixed(2)}px`);
+    });
+    btn.addEventListener("pointerleave", () => {
+      btn.classList.remove("is-pulling");
+      btn.style.removeProperty("--mx");
+      btn.style.removeProperty("--my");
+    });
+  });
 })();

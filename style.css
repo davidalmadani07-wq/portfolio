@@ -204,8 +204,8 @@ strong { font-weight: 600; color: var(--text); }
   content: ""; position: absolute; inset: 0; border-radius: 14px; pointer-events: none; z-index: -1;
   transition: opacity 300ms var(--m-ease);
 }
-.idcard::before { box-shadow: 0 1px 2px rgba(23,23,23,.06), 0 12px 28px -10px rgba(38,48,68,.22); }
-.idcard::after  { box-shadow: 0 4px 10px rgba(23,23,23,.06), 0 32px 60px -18px rgba(38,48,68,.34); opacity: 0; }
+.idcard::before { box-shadow: 0 1px 2px rgba(23,23,23,.06), var(--sx, 0px) var(--sy, 12px) var(--sb, 28px) -10px rgba(38,48,68,.22); }
+.idcard::after  { box-shadow: 0 4px 10px rgba(23,23,23,.06), calc(var(--sx, 0px) * 1.8) calc(var(--sy, 12px) * 2.2) calc(var(--sb, 28px) * 2) -18px rgba(38,48,68,.30); opacity: 0; }
 .idcard.is-dragging::after { opacity: 1; }
 
 /* Sleeve plastik transparan */
@@ -534,12 +534,37 @@ strong { font-weight: 600; color: var(--text); }
   .stack__list li:hover img { transform: translateY(-3px) scale(1.04); opacity: 1; }
 }
 
+/* Text reveal heading: kata muncul dari balik masker (span dibuat JS) */
+.js .reveal[data-stagger] > .tr { opacity: 1; transform: none; }
+.tr__w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+.tr__i {
+  display: inline-block; transform: translate3d(0, 105%, 0);
+  transition: transform 750ms var(--m-ease);
+  transition-delay: calc(var(--i, 0) * var(--m-stagger) + var(--w, 0) * 70ms);
+}
+.reveal.is-visible .tr__i { transform: none; }
+
+/* Parallax gambar proyek (nilai --py diisi JS, hanya desktop) */
+.project__media { translate: 0 var(--py, 0px); }
+
+/* Magnetic CTA: properti translate terpisah dari transform hover/active */
+@media (hover: hover) and (pointer: fine) {
+  .magnet {
+    translate: var(--mx, 0px) var(--my, 0px);
+    transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease),
+                border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), translate 450ms var(--m-ease);
+  }
+  .magnet.is-pulling { transition-duration: var(--t-fast), var(--t-fast), var(--t-fast), var(--t-fast), 140ms; }
+}
+
 /* Reduced motion: tanpa gerak, konten langsung terlihat */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; transition-delay: 0ms !important; }
   .intro, .js .reveal, .js .reveal[data-stagger] > * { opacity: 1 !important; transform: none !important; }
   .js .project[data-stagger] > .project__media { clip-path: none !important; }
+  .tr__i { transform: none !important; }
+  .project__media, .magnet { translate: none !important; }
 }
 
 /* ---------- 14. Responsif ---------- */
