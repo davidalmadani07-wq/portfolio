@@ -215,8 +215,6 @@ strong { font-weight: 600; color: var(--text); }
 .project--flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 .project--flip .project__media { order: 2; }
 .project__media { display: block; overflow: hidden; border-radius: var(--r-md); }
-.project__media > * { transition: transform var(--t-slow) var(--ease); }
-.project:hover .project__media > * { transform: scale(1.025); }
 
 .project__meta { font: 500 var(--fs-label)/1.5 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); }
 .project__meta span { color: var(--accent); margin-right: var(--s-2); }
@@ -314,19 +312,117 @@ strong { font-weight: 600; color: var(--text); }
 .footer__links { display: flex; gap: var(--s-5); margin-left: auto; }
 .footer__top { margin-left: var(--s-4); }
 
-/* ---------- 13. Motion ---------- */
-@keyframes fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-.intro { animation: fade-up var(--t-slow) var(--ease) both; animation-delay: calc(var(--d, 0) * 80ms); }
-.portrait { animation: fade-in var(--t-slow) var(--ease) 200ms both; }
+/* ---------- 13. Motion system ---------- */
+:root {
+  --m-enter: 600ms;                       /* masuk / reveal */
+  --m-hover: 240ms;                       /* hover & state kecil */
+  --m-ease: cubic-bezier(.22, 1, .36, 1); /* ease-out natural */
+  --m-rise: 20px;                         /* jarak fade-up */
+  --m-stagger: 100ms;
+}
 
-.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity var(--t-slow) var(--ease), transform var(--t-slow) var(--ease); }
-.js .reveal.is-visible { opacity: 1; transform: none; }
+@keyframes rise   { from { opacity: 0; transform: translate3d(0, var(--m-rise), 0); } to { opacity: 1; transform: none; } }
+@keyframes settle { from { opacity: 0; transform: scale(.975); } to { opacity: 1; transform: none; } }
 
+/* Hero: sekali saat halaman dibuka, berurutan */
+.hero__title .intro { display: inline-block; }
+.intro { animation: rise var(--m-enter) var(--m-ease) both; animation-delay: calc(120ms + var(--d, 0) * var(--m-stagger)); }
+.intro--scale { animation-name: settle; animation-duration: 650ms; }
+
+/* Indikator progres scroll */
+.progress { position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 60; pointer-events: none; }
+.progress span { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+
+/* Scroll reveal: blok tunggal */
+.js .reveal:not([data-stagger]) {
+  opacity: 0; transform: translate3d(0, var(--m-rise), 0);
+  transition: opacity var(--m-enter) var(--m-ease), transform var(--m-enter) var(--m-ease);
+}
+.js .reveal:not([data-stagger]).is-visible { opacity: 1; transform: none; }
+
+/* Scroll reveal: anak-anak muncul bergantian (--i diisi JS) */
+.js .reveal[data-stagger] > * {
+  opacity: 0; transform: translate3d(0, var(--m-rise), 0);
+  transition: opacity var(--m-enter) var(--m-ease), transform var(--m-enter) var(--m-ease);
+  transition-delay: calc(var(--i, 0) * var(--m-stagger));
+}
+.js .reveal[data-stagger].is-visible > * { opacity: 1; transform: none; }
+
+/* Proyek: gambar terbuka dengan clip-path */
+.project__media { position: relative; }
+.js .project[data-stagger] > .project__media {
+  transform: none; clip-path: inset(0 0 12% 0 round var(--r-md));
+  transition: opacity var(--m-enter) var(--m-ease), clip-path 700ms var(--m-ease);
+}
+.js .project[data-stagger].is-visible > .project__media { clip-path: inset(0 0 0 0 round var(--r-md)); }
+.project__media::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  border: 1px solid transparent; transition: border-color var(--m-hover) var(--m-ease);
+}
+.project__media > * { transition: transform 650ms var(--m-ease); }
+
+/* Panah kecil pada link */
+.arrow { display: inline-block; transition: transform var(--m-hover) var(--m-ease); }
+
+/* Skills */
+.stack__list { gap: 6px 12px; margin-left: -12px; }
+.stack__list li {
+  padding: 8px 12px; border: 1px solid transparent; border-radius: var(--r-sm);
+  transition: background-color 220ms var(--m-ease), border-color 220ms var(--m-ease);
+}
+.stack__list img { transition: transform 220ms var(--m-ease), opacity 220ms var(--m-ease); }
+
+/* Journey: garis berkembang mengikuti scroll */
+.timeline-wrap { position: relative; --rail-x: 174px; }
+.timeline li { column-gap: 48px; position: relative; }
+.timeline__rail { position: absolute; top: 0; bottom: 0; left: var(--rail-x); width: 1px; background: var(--border-strong); }
+.timeline__rail span { position: absolute; inset: 0; background: var(--accent); transform-origin: 50% 0; transform: scaleY(var(--tp, 0)); }
+.timeline li::before {
+  content: ""; position: absolute; left: calc(var(--rail-x) - 4px); top: 36px; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--bg); border: 1px solid var(--border-strong);
+  transition: background-color 300ms var(--m-ease), border-color 300ms var(--m-ease), transform 300ms var(--m-ease);
+}
+.timeline li.is-active::before { background: var(--accent); border-color: var(--accent); transform: scale(1.15); }
+
+/* Kontak */
+.contact__mailrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: var(--s-7); }
+.contact__mailrow .contact__mail { margin-top: 0; }
+.contact__mail {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat;
+  background-origin: border-box; transition: color var(--m-hover) var(--m-ease), background-size 450ms var(--m-ease);
+}
+.copy {
+  min-height: 36px; padding: 0 14px; border-radius: var(--r-pill); cursor: pointer;
+  border: 1px solid rgba(255,255,255,.3); background: transparent; color: #fff; font: 500 .8125rem/1 var(--font-body);
+  transition: background-color var(--m-hover) var(--m-ease), border-color var(--m-hover) var(--m-ease);
+}
+.copy:hover { background: rgba(255,255,255,.08); border-color: var(--accent-light); }
+.copy__status {
+  font: 500 var(--fs-label)/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-light);
+  opacity: 0; transform: translateY(4px); transition: opacity var(--m-hover) var(--m-ease), transform var(--m-hover) var(--m-ease);
+}
+.copy__status.is-shown { opacity: 1; transform: none; }
+
+/* Hover hanya untuk perangkat yang benar-benar punya hover */
+@media (hover: hover) and (pointer: fine) {
+  .nav__link:hover::after { transform: scaleX(1); }
+  .project:hover .project__media > * { transform: scale(1.03); }
+  .project:hover .project__media::after { border-color: rgba(23, 23, 23, .22); }
+  .project:hover .project__links .arrow,
+  a:hover > .arrow { transform: translate(3px, -3px); }
+  .contact__mail:hover { background-size: 100% 1px; }
+  .contact__mail:hover > .arrow { transform: translateX(4px); }
+  a:hover > .arrow--up { transform: translateY(-3px); }
+  .stack__list li:hover { background: var(--surface); border-color: var(--border); }
+  .stack__list li:hover img { transform: translateY(-3px) scale(1.04); opacity: 1; }
+}
+
+/* Reduced motion: tanpa gerak, konten langsung terlihat */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
-  .js .reveal { opacity: 1; transform: none; }
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; transition-delay: 0ms !important; }
+  .intro, .js .reveal, .js .reveal[data-stagger] > * { opacity: 1 !important; transform: none !important; }
+  .js .project[data-stagger] > .project__media { clip-path: none !important; }
 }
 
 /* ---------- 14. Responsif ---------- */
@@ -402,4 +498,24 @@ strong { font-weight: 600; color: var(--text); }
   .footer__inner { flex-direction: column; align-items: flex-start; gap: var(--s-3); }
   .footer__links { margin-left: 0; }
   .footer__top { margin-left: 0; }
+}
+
+/* ---------- 15. Motion responsif ---------- */
+@media (max-width: 860px) {
+  :root { --m-rise: 14px; --m-stagger: 80ms; }
+  /* Menu mobile: tautan muncul bergantian, keluar lebih cepat */
+  .nav__menu > * { opacity: 0; transform: translateY(-6px); transition: opacity 200ms var(--m-ease), transform 200ms var(--m-ease); }
+  .nav__menu.is-open > * { opacity: 1; transform: none; transition-duration: 300ms; transition-delay: calc(var(--i, 0) * 45ms); }
+}
+
+@media (max-width: 560px) {
+  :root { --m-rise: 10px; }
+  .timeline-wrap { --rail-x: 4px; }
+  .timeline li { padding-left: 28px; }
+  .timeline li::before { top: 28px; }
+  .copy { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__menu > * { opacity: 1 !important; transform: none !important; }
 }

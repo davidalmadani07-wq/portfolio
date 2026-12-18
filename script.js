@@ -1,19 +1,56 @@
 // =============================================================
-// Portfolio — interaksi ringan tanpa library
+// Portfolio — interaksi & animasi ringan tanpa library
 // =============================================================
+window.__revealReady = true; // tanda untuk pengaman di <head>
+
+const root = document.documentElement;
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 // ----- Tahun di footer -----
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// ----- Navbar berubah saat di-scroll -----
+// ----- Satu handler scroll (di-throttle dengan rAF) -----
+// Mengurus: latar navbar, progress bar, dan garis timeline.
 const nav = document.querySelector(".nav");
-const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 8);
+const progress = document.querySelector(".progress");
+const timelineWrap = document.querySelector(".timeline-wrap");
+const timelineItems = timelineWrap ? [...timelineWrap.querySelectorAll("li")] : [];
+
+let ticking = false;
+function update() {
+  ticking = false;
+  const y = window.scrollY;
+  const vh = window.innerHeight;
+
+  nav.classList.toggle("is-scrolled", y > 8);
+
+  const max = root.scrollHeight - vh;
+  progress.style.setProperty("--p", max > 0 ? Math.min(y / max, 1).toFixed(4) : 0);
+
+  if (timelineWrap) {
+    const line = vh * 0.6; // titik baca di 60% tinggi layar
+    const rect = timelineWrap.getBoundingClientRect();
+    const p = Math.min(Math.max((line - rect.top) / rect.height, 0), 1);
+    timelineWrap.style.setProperty("--tp", p.toFixed(4));
+    timelineItems.forEach((li) => {
+      li.classList.toggle("is-active", li.getBoundingClientRect().top + 36 <= line);
+    });
+  }
+}
+function onScroll() {
+  if (!ticking) {
+    ticking = true;
+    requestAnimationFrame(update);
+  }
+}
 window.addEventListener("scroll", onScroll, { passive: true });
-onScroll();
+window.addEventListener("resize", onScroll, { passive: true });
+update();
 
 // ----- Menu mobile -----
 const toggle = document.querySelector(".nav__toggle");
 const menu = document.getElementById("nav-menu");
+[...menu.children].forEach((el, i) => el.style.setProperty("--i", i));
 
 function setMenu(open) {
   menu.classList.toggle("is-open", open);
@@ -53,9 +90,13 @@ if ("IntersectionObserver" in window) {
   sections.forEach((s) => spy.observe(s));
 }
 
-// ----- Scroll reveal -----
+// ----- Scroll reveal (sekali saja) dengan stagger -----
+document.querySelectorAll(".reveal[data-stagger]").forEach((group) => {
+  [...group.children].forEach((child, i) => child.style.setProperty("--i", Math.min(i, 6)));
+});
+
 const reveals = document.querySelectorAll(".reveal");
-if ("IntersectionObserver" in window) {
+if ("IntersectionObserver" in window && !reduceMotion.matches) {
   const io = new IntersectionObserver(
     (entries) =>
       entries.forEach((entry) => {
@@ -64,12 +105,38 @@ if ("IntersectionObserver" in window) {
           io.unobserve(entry.target);
         }
       }),
-    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
   );
   reveals.forEach((el) => io.observe(el));
 } else {
   reveals.forEach((el) => el.classList.add("is-visible"));
 }
+
+// ----- Salin email -----
+document.querySelectorAll(".copy").forEach((btn) => {
+  const status = btn.parentElement.querySelector(".copy__status");
+  let timer;
+  btn.addEventListener("click", async () => {
+    const text = btn.dataset.copy;
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    } catch {
+      // Cadangan untuk browser tanpa Clipboard API
+      const ta = Object.assign(document.createElement("textarea"), { value: text });
+      ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      ok = document.execCommand("copy");
+      ta.remove();
+    }
+    status.textContent = ok ? "Email copied" : "Gagal menyalin";
+    status.classList.add("is-shown");
+    clearTimeout(timer);
+    timer = setTimeout(() => status.classList.remove("is-shown"), 2000);
+  });
+});
 
 // ----- Form kontak (membuka aplikasi email) -----
 const EMAIL_TUJUAN = "davidalmadani07@gmail.com";

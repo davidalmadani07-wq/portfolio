@@ -11,10 +11,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="assets/portrait.webp" type="image/webp" />
   <link rel="stylesheet" href="style.css" />
-  <script>document.documentElement.classList.add("js");</script>
+  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__revealReady)document.documentElement.classList.remove("js")},2500);</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Lewati ke konten</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
 
   <!-- ================= NAVIGASI ================= -->
   <header class="nav" id="top">
@@ -40,30 +41,30 @@
     <section class="hero container" aria-labelledby="hero-title">
       <div class="hero__text">
         <p class="eyebrow intro" style="--d: 0">Web Developer / Laravel</p>
-        <h1 class="hero__title intro" id="hero-title" style="--d: 1">
-          Bismillah,<br />
-          building with <span class="hl">purpose.</span>
+        <h1 class="hero__title" id="hero-title">
+          <span class="intro" style="--d: 1">Bismillah,<br />building with</span>
+          <span class="hl intro" style="--d: 2">purpose.</span>
         </h1>
-        <p class="hero__lead intro" style="--d: 2">
+        <p class="hero__lead intro" style="--d: 3">
           Saya M. David Almadani, web developer yang berfokus pada Laravel. Saya membangun
           aplikasi web dari database hingga antarmuka dengan kode yang terstruktur,
           fungsional, dan bermanfaat.
         </p>
-        <div class="hero__cta intro" style="--d: 3">
+        <div class="hero__cta intro" style="--d: 4">
           <a class="btn btn--dark" href="#proyek">Lihat Proyek</a>
           <a class="btn btn--line" href="https://github.com/davidalmadani07-wq" target="_blank" rel="noopener">
-            GitHub <span aria-hidden="true">↗</span>
+            GitHub <span class="arrow" aria-hidden="true">↗</span>
           </a>
         </div>
 
-        <dl class="hero__meta intro" style="--d: 4">
+        <dl class="hero__meta intro" style="--d: 5">
           <div><dt>Basis</dt><dd>Banjarbaru, Kalsel</dd></div>
           <div><dt>Studi</dt><dd>Teknik Informatika, UNISKA</dd></div>
           <div><dt>Stack</dt><dd>Laravel · React · MySQL</dd></div>
         </dl>
       </div>
 
-      <figure class="portrait">
+      <figure class="portrait intro intro--scale" style="--d: 6">
         <div class="portrait__frame">
           <img src="assets/portrait.webp" alt="Potret M. David Almadani mengenakan jas almamater UNISKA"
                width="720" height="939" fetchpriority="high" />
@@ -77,7 +78,7 @@
 
     <!-- ================= ABOUT ================= -->
     <section class="section container split" id="tentang" aria-labelledby="about-title">
-      <div class="split__aside reveal">
+      <div class="split__aside reveal" data-stagger>
         <p class="eyebrow"><span class="num">01</span> — About</p>
         <h2 class="h2" id="about-title">Sedikit tentang saya.</h2>
         <dl class="facts">
@@ -88,7 +89,7 @@
         </dl>
       </div>
 
-      <div class="split__main prose reveal">
+      <div class="split__main prose reveal" data-stagger>
         <p class="prose__lead">
           Saya adalah web developer yang terus belajar, berkembang, dan berusaha menciptakan
           solusi digital yang bermanfaat.
@@ -111,12 +112,12 @@
 
     <!-- ================= SKILLS ================= -->
     <section class="section container" id="skills" aria-labelledby="skills-title">
-      <div class="section__head reveal">
+      <div class="section__head reveal" data-stagger>
         <p class="eyebrow">Toolkit</p>
         <h2 class="h2" id="skills-title">Teknologi yang saya pakai.</h2>
       </div>
 
-      <div class="stack reveal">
+      <div class="stack reveal" data-stagger>
         <div class="stack__row">
           <h3 class="stack__cat">Backend</h3>
           <ul class="stack__list">
@@ -161,7 +162,7 @@
 
     <!-- ================= PROJECTS ================= -->
     <section class="section container" id="proyek" aria-labelledby="work-title">
-      <div class="section__head reveal">
+      <div class="section__head reveal" data-stagger>
         <p class="eyebrow"><span class="num">02</span> — Selected Work</p>
         <h2 class="h2" id="work-title">Projects I've worked on.</h2>
       </div>
@@ -171,7 +172,7 @@
           Cara memakai screenshot asli: ganti isi <div class="cover ...">…</div>
           dengan <img src="assets/projects/nama.webp" alt="…" loading="lazy" width="1280" height="800" />
         -->
-        <article class="project reveal">
+        <article class="project reveal" data-stagger>
           <a class="project__media" href="https://github.com/davidalmadani07-wq/Heavyrent" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <div class="cover cover--navy">
               <p class="cover__title">HeavyRent</p>
@@ -198,12 +199,12 @@
               <div><dt>Stack</dt><dd>Laravel · React · Tailwind CSS · MySQL · Docker</dd></div>
             </dl>
             <p class="project__links">
-              <a class="link" href="https://github.com/davidalmadani07-wq/Heavyrent" target="_blank" rel="noopener">Source code <span aria-hidden="true">↗</span></a>
+              <a class="link" href="https://github.com/davidalmadani07-wq/Heavyrent" target="_blank" rel="noopener">Source code <span class="arrow" aria-hidden="true">↗</span></a>
             </p>
           </div>
         </article>
 
-        <article class="project project--flip reveal">
+        <article class="project project--flip reveal" data-stagger>
           <a class="project__media" href="https://github.com/davidalmadani07-wq/Bengkel-kendaraan-UAS" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <div class="cover cover--muted">
               <p class="cover__title">Bengkel Kendaraan</p>
@@ -229,12 +230,12 @@
               <div><dt>Stack</dt><dd>Java · Swing · MySQL · Maven</dd></div>
             </dl>
             <p class="project__links">
-              <a class="link" href="https://github.com/davidalmadani07-wq/Bengkel-kendaraan-UAS" target="_blank" rel="noopener">Source code <span aria-hidden="true">↗</span></a>
+              <a class="link" href="https://github.com/davidalmadani07-wq/Bengkel-kendaraan-UAS" target="_blank" rel="noopener">Source code <span class="arrow" aria-hidden="true">↗</span></a>
             </p>
           </div>
         </article>
 
-        <article class="project reveal">
+        <article class="project reveal" data-stagger>
           <a class="project__media" href="https://github.com/davidalmadani07-wq/TUGAS-PBO" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <div class="cover cover--paper">
               <p class="cover__title">Java OOP</p>
@@ -259,7 +260,7 @@
               <div><dt>Stack</dt><dd>Java · OOP</dd></div>
             </dl>
             <p class="project__links">
-              <a class="link" href="https://github.com/davidalmadani07-wq/TUGAS-PBO" target="_blank" rel="noopener">Source code <span aria-hidden="true">↗</span></a>
+              <a class="link" href="https://github.com/davidalmadani07-wq/TUGAS-PBO" target="_blank" rel="noopener">Source code <span class="arrow" aria-hidden="true">↗</span></a>
             </p>
           </div>
         </article>
@@ -267,19 +268,21 @@
 
       <p class="work__more reveal">
         Repositori lainnya ada di
-        <a class="link" href="https://github.com/davidalmadani07-wq" target="_blank" rel="noopener">github.com/davidalmadani07-wq <span aria-hidden="true">↗</span></a>
+        <a class="link" href="https://github.com/davidalmadani07-wq" target="_blank" rel="noopener">github.com/davidalmadani07-wq <span class="arrow" aria-hidden="true">↗</span></a>
       </p>
     </section>
 
     <!-- ================= JOURNEY ================= -->
     <section class="section container split" id="perjalanan" aria-labelledby="journey-title">
-      <div class="split__aside reveal">
+      <div class="split__aside reveal" data-stagger>
         <p class="eyebrow"><span class="num">03</span> — Journey</p>
         <h2 class="h2" id="journey-title">Perjalanan belajar.</h2>
         <p class="muted">Belum ada pengalaman kerja formal. Ini proyek dan proses belajar yang sudah saya jalani.</p>
       </div>
 
-      <ol class="timeline split__main">
+      <div class="timeline-wrap split__main">
+      <div class="timeline__rail" aria-hidden="true"><span></span></div>
+      <ol class="timeline">
         <li class="reveal">
           <p class="timeline__date">2024</p>
           <div>
@@ -320,16 +323,17 @@
           </div>
         </li>
       </ol>
+      </div>
     </section>
 
     <!-- ================= EDUCATION ================= -->
     <section class="section container" id="pendidikan" aria-labelledby="edu-title">
-      <div class="section__head reveal">
+      <div class="section__head reveal" data-stagger>
         <p class="eyebrow"><span class="num">04</span> — Education</p>
         <h2 class="h2" id="edu-title">Pendidikan.</h2>
       </div>
 
-      <article class="edu reveal">
+      <article class="edu reveal" data-stagger>
         <p class="edu__date">2024 — Sekarang</p>
         <div class="edu__main">
           <h3>Universitas Islam Kalimantan Muhammad Arsyad Al Banjari</h3>
@@ -342,15 +346,19 @@
 
     <!-- ================= CONTACT ================= -->
     <section class="section container" id="kontak" aria-labelledby="contact-title">
-      <div class="contact reveal">
-        <div class="contact__intro">
+      <div class="contact">
+        <div class="contact__intro reveal" data-stagger>
           <p class="eyebrow eyebrow--light">Kontak</p>
           <h2 class="contact__title" id="contact-title">Have a project in mind?</h2>
           <p class="contact__sub">Let's build something meaningful.</p>
 
-          <a class="contact__mail" href="mailto:davidalmadani07@gmail.com">
-            davidalmadani07@gmail.com <span aria-hidden="true">→</span>
-          </a>
+          <div class="contact__mailrow">
+            <a class="contact__mail" href="mailto:davidalmadani07@gmail.com">
+              davidalmadani07@gmail.com <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <button type="button" class="copy" data-copy="davidalmadani07@gmail.com">Salin email</button>
+            <span class="copy__status" role="status" aria-live="polite"></span>
+          </div>
 
           <p class="contact__phone">
             <span>WhatsApp</span>
@@ -358,13 +366,13 @@
           </p>
 
           <ul class="contact__links">
-            <li><a class="link link--light" href="https://github.com/davidalmadani07-wq" target="_blank" rel="noopener">GitHub</a></li>
-            <li><a class="link link--light" href="https://instagram.com/david.almdn" target="_blank" rel="noopener">Instagram</a></li>
-            <li><a class="link link--light" href="https://www.tiktok.com/@nouva999" target="_blank" rel="noopener">TikTok</a></li>
+            <li><a class="link link--light" href="https://github.com/davidalmadani07-wq" target="_blank" rel="noopener">GitHub <span class="arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="link link--light" href="https://instagram.com/david.almdn" target="_blank" rel="noopener">Instagram <span class="arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="link link--light" href="https://www.tiktok.com/@nouva999" target="_blank" rel="noopener">TikTok <span class="arrow" aria-hidden="true">↗</span></a></li>
           </ul>
         </div>
 
-        <form class="form" id="contact-form">
+        <form class="form reveal" id="contact-form">
           <div class="field">
             <label for="f-name">Nama</label>
             <input id="f-name" type="text" name="name" required autocomplete="name" />
@@ -386,7 +394,7 @@
 
   <!-- ================= FOOTER ================= -->
   <footer class="footer">
-    <div class="container footer__inner">
+    <div class="container footer__inner reveal">
       <a href="#top" class="nav__logo">david<span>.</span></a>
       <p class="footer__copy">© <span id="year">2026</span> M. David Almadani</p>
       <ul class="footer__links">
@@ -395,7 +403,7 @@
         <li><a class="link" href="https://instagram.com/david.almdn" target="_blank" rel="noopener">Instagram</a></li>
         <li><a class="link" href="https://www.tiktok.com/@nouva999" target="_blank" rel="noopener">TikTok</a></li>
       </ul>
-      <a class="link footer__top" href="#top">Kembali ke atas <span aria-hidden="true">↑</span></a>
+      <a class="link footer__top" href="#top">Kembali ke atas <span class="arrow arrow--up" aria-hidden="true">↑</span></a>
     </div>
   </footer>
 
