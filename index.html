@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>M. David Almadani — Web Developer</title>
+  <meta name="description" content="Portofolio M. David Almadani, web developer asal Banjarbaru yang berfokus pada Laravel. Bismillah, building with purpose." />
+  <meta name="theme-color" content="#F8F8F6" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/portrait.webp" type="image/webp" />
+  <link rel="stylesheet" href="style.css" />
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+
+  <!-- ================= NAVIGASI ================= -->
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a href="#top" class="nav__logo" aria-label="david. — kembali ke atas">david<span>.</span></a>
+
+      <button class="nav__toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span><span></span>
+      </button>
+
+      <nav class="nav__menu" id="nav-menu" aria-label="Navigasi utama">
+        <a class="nav__link" href="#tentang">Tentang</a>
+        <a class="nav__link" href="#skills">Skills</a>
+        <a class="nav__link" href="#proyek">Proyek</a>
+        <a class="nav__link" href="#pendidikan">Pendidikan</a>
+        <a class="btn btn--dark btn--sm" href="#kontak">Hubungi Saya</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero__text">
+        <p class="eyebrow intro" style="--d: 0">Web Developer / Laravel</p>
+        <h1 class="hero__title intro" id="hero-title" style="--d: 1">
+          Bismillah,<br />
+          building with <span class="hl">purpose.</span>
+        </h1>
+        <p class="hero__lead intro" style="--d: 2">
+          Saya M. David Almadani, web developer yang berfokus pada Laravel. Saya membangun
+          aplikasi web dari database hingga antarmuka dengan kode yang terstruktur,
+          fungsional, dan bermanfaat.
+        </p>
+        <div class="hero__cta intro" style="--d: 3">
+          <a class="btn btn--dark" href="#proyek">Lihat Proyek</a>
+          <a class="btn btn--line" href="https://github.com/davidalmadani07-wq" target="_blank" rel="noopener">
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <dl class="hero__meta intro" style="--d: 4">
+          <div><dt>Basis</dt><dd>Banjarbaru, Kalsel</dd></div>
+          <div><dt>Studi</dt><dd>Teknik Informatika, UNISKA</dd></div>
+          <div><dt>Stack</dt><dd>Laravel · React · MySQL</dd></div>
+        </dl>
+      </div>
+
+      <figure class="portrait">
+        <div class="portrait__frame">
+          <img src="assets/portrait.webp" alt="Potret M. David Almadani mengenakan jas almamater UNISKA"
+               width="720" height="939" fetchpriority="high" />
+        </div>
+        <figcaption class="portrait__caption">
+          <span>M. David Almadani</span>
+          <span>Banjarbaru, ID</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section container split" id="tentang" aria-labelledby="about-title">
+      <div class="split__aside reveal">
+        <p class="eyebrow"><span class="num">01</span> — About</p>
+        <h2 class="h2" id="about-title">Sedikit tentang saya.</h2>
+        <dl class="facts">
+          <div><dt>Nama</dt><dd>M. David Almadani</dd></div>
+          <div><dt>Peran</dt><dd>Web Developer</dd></div>
+          <div><dt>Fokus</dt><dd>Laravel &amp; backend</dd></div>
+          <div><dt>Lokasi</dt><dd>Banjarbaru, Kalimantan Selatan</dd></div>
+        </dl>
+      </div>
+
+      <div class="split__main prose reveal">
+        <p class="prose__lead">
+          Saya adalah web developer yang terus belajar, berkembang, dan berusaha menciptakan
+          solusi digital yang bermanfaat.
+        </p>
+        <p>
+          Saya paling banyak bekerja di sisi <strong>backend</strong>: merancang struktur
+          database, menulis migration, dan membangun REST API. <strong>Laravel</strong> menjadi
+          fondasi utama saya, dibantu React dan Tailwind CSS untuk antarmuka serta MySQL untuk data.
+        </p>
+        <p>
+          Bagi saya, setiap karya bukan sekadar soal kode dan teknologi, tetapi juga soal tanggung
+          jawab, kualitas, dan kebermanfaatan. Karena itu saya membangun aplikasi secara berurutan:
+          data dulu, lalu logika, baru tampilan.
+        </p>
+        <blockquote class="quote">
+          <p>Berkarya dengan ilmu, berusaha dengan sungguh-sungguh, dan berharap keberkahan dari Allah.</p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section class="section container" id="skills" aria-labelledby="skills-title">
+      <div class="section__head reveal">
+        <p class="eyebrow">Toolkit</p>
+        <h2 class="h2" id="skills-title">Teknologi yang saya pakai.</h2>
+      </div>
+
+      <div class="stack reveal">
+        <div class="stack__row">
+          <h3 class="stack__cat">Backend</h3>
+          <ul class="stack__list">
+            <li><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.15.0/icons/laravel.svg" alt="" width="20" height="20" loading="lazy" />Laravel</li>
+            <li><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.15.0/icons/php.svg" alt="" width="20" height="20" loading="lazy" />PHP</li>
+          </ul>
+        </div>
+        <div class="stack__row">
+          <h3 class="stack__cat">Frontend</h3>
+          <ul class="stack__list">
+            <li><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.15.0/icons/html5.svg" alt="" width="20" height="20" loading="lazy" />HTML</li>
+            <li><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.15.0/icons/css3.svg" alt="" width="20" height="20" loading="lazy" />CSS</li>
+            <li><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.15.0/icons/javascript.svg" alt="" width="20" height="20" loading="lazy" />JavaScript</li>
+            <li><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.15.0/icons/react.svg" alt="" width="20" height="20" loading="lazy" />React</li>
+            <li><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.15.0/icons/tailwindcss.svg" alt="" width="20" height="20" loading="lazy" />Tailwind CSS</li>
+          </ul>
+        </div>
+        <div class="stack__row">
+          <h3 class="stack__cat">Database</h3>
+          <ul class="stack__list">
+            <li><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.15.0/icons/mysql.svg" alt="" width="20" height="20" loading="lazy" />MySQL</li>
+          </ul>
+        </div>
+        <div class="stack__row">
+          <h3 class="stack__cat">Bahasa lain</h3>
+          <ul class="stack__list">
+            <li><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.15.0/icons/openjdk.svg" alt="" width="20" height="20" loading="lazy" />Java</li>
+            <li><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.15.0/icons/python.svg" alt="" width="20" height="20" loading="lazy" />Python</li>
+          </ul>
+        </div>
+        <div class="stack__row">
+          <h3 class="stack__cat">Tools &amp; Workflow</h3>
+          <ul class="stack__list">
+            <li><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.15.0/icons/git.svg" alt="" width="20" height="20" loading="lazy" />Git</li>
+            <li><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.15.0/icons/github.svg" alt="" width="20" height="20" loading="lazy" />GitHub</li>
+            <li><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.15.0/icons/visualstudiocode.svg" alt="" width="20" height="20" loading="lazy" />Visual Studio Code</li>
+            <li><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.15.0/icons/docker.svg" alt="" width="20" height="20" loading="lazy" />Docker</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section class="section container" id="proyek" aria-labelledby="work-title">
+      <div class="section__head reveal">
+        <p class="eyebrow"><span class="num">02</span> — Selected Work</p>
+        <h2 class="h2" id="work-title">Projects I've worked on.</h2>
+      </div>
+
+      <div class="work">
+        <!--
+          Cara memakai screenshot asli: ganti isi <div class="cover ...">…</div>
+          dengan <img src="assets/projects/nama.webp" alt="…" loading="lazy" width="1280" height="800" />
+        -->
+        <article class="project reveal">
+          <a class="project__media" href="https://github.com/davidalmadani07-wq/Heavyrent" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <div class="cover cover--navy">
+              <p class="cover__title">HeavyRent</p>
+              <ul class="cover__routes">
+                <li><b>POST</b> /login</li>
+                <li><b>GET</b> /excavators</li>
+                <li><b>GET</b> /operators</li>
+                <li><b>POST</b> /bookings</li>
+                <li><b>PATCH</b> /bookings/{booking}/status</li>
+              </ul>
+              <p class="cover__foot">routes/web.php · Laravel</p>
+            </div>
+          </a>
+          <div class="project__body">
+            <p class="project__meta"><span>01</span> Web App · Full-stack · Proyek UAS</p>
+            <h3 class="project__title">HeavyRent</h3>
+            <p class="project__desc">
+              Platform sewa excavator dan operator bersertifikat. Customer dan Admin punya dashboard
+              masing-masing; frontend React berkomunikasi dengan API Laravel melalui autentikasi
+              session dan CSRF token.
+            </p>
+            <dl class="project__facts">
+              <div><dt>Kontribusi</dt><dd>Merancang database dan migration, membangun endpoint auth, excavator, operator, dan booking, menulis frontend React, lalu menyiapkan Docker untuk deploy ke Railway.</dd></div>
+              <div><dt>Stack</dt><dd>Laravel · React · Tailwind CSS · MySQL · Docker</dd></div>
+            </dl>
+            <p class="project__links">
+              <a class="link" href="https://github.com/davidalmadani07-wq/Heavyrent" target="_blank" rel="noopener">Source code <span aria-hidden="true">↗</span></a>
+            </p>
+          </div>
+        </article>
+
+        <article class="project project--flip reveal">
+          <a class="project__media" href="https://github.com/davidalmadani07-wq/Bengkel-kendaraan-UAS" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <div class="cover cover--muted">
+              <p class="cover__title">Bengkel Kendaraan</p>
+              <div class="erd">
+                <span class="erd__box">pelanggan</span>
+                <span class="erd__line"></span>
+                <span class="erd__box">kendaraan</span>
+                <span class="erd__line"></span>
+                <span class="erd__box">servis</span>
+              </div>
+              <p class="cover__foot">3 tabel · CRUD lengkap · MySQL</p>
+            </div>
+          </a>
+          <div class="project__body">
+            <p class="project__meta"><span>02</span> Desktop App · Proyek UAS</p>
+            <h3 class="project__title">Aplikasi Bengkel Kendaraan</h3>
+            <p class="project__desc">
+              Aplikasi desktop untuk mengelola data pelanggan, kendaraan, dan riwayat servis,
+              dengan relasi antar-tabel dan operasi CRUD di setiap modul.
+            </p>
+            <dl class="project__facts">
+              <div><dt>Kontribusi</dt><dd>Merancang skema tiga tabel berelasi, membuat koneksi database, dan membangun form tampil, tambah, edit, dan hapus untuk setiap tabel.</dd></div>
+              <div><dt>Stack</dt><dd>Java · Swing · MySQL · Maven</dd></div>
+            </dl>
+            <p class="project__links">
+              <a class="link" href="https://github.com/davidalmadani07-wq/Bengkel-kendaraan-UAS" target="_blank" rel="noopener">Source code <span aria-hidden="true">↗</span></a>
+            </p>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <a class="project__media" href="https://github.com/davidalmadani07-wq/TUGAS-PBO" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <div class="cover cover--paper">
+              <p class="cover__title">Java OOP</p>
+              <ul class="cover__tree">
+                <li>TUGAS-PBO/</li>
+                <li>Tugas02/</li>
+                <li>tugas03/</li>
+                <li>UTSPBO/</li>
+              </ul>
+              <p class="cover__foot">Pemrograman Berorientasi Objek</p>
+            </div>
+          </a>
+          <div class="project__body">
+            <p class="project__meta"><span>03</span> Coursework · Java</p>
+            <h3 class="project__title">Latihan Pemrograman Berorientasi Objek</h3>
+            <p class="project__desc">
+              Rangkaian tugas dan UTS mata kuliah PBO, sebagai dasar konsep OOP yang kemudian
+              saya pakai di proyek-proyek berikutnya.
+            </p>
+            <dl class="project__facts">
+              <div><dt>Kontribusi</dt><dd>Mengerjakan seluruh tugas secara mandiri.</dd></div>
+              <div><dt>Stack</dt><dd>Java · OOP</dd></div>
+            </dl>
+            <p class="project__links">
+              <a class="link" href="https://github.com/davidalmadani07-wq/TUGAS-PBO" target="_blank" rel="noopener">Source code <span aria-hidden="true">↗</span></a>
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <p class="work__more reveal">
+        Repositori lainnya ada di
+        <a class="link" href="https://github.com/davidalmadani07-wq" target="_blank" rel="noopener">github.com/davidalmadani07-wq <span aria-hidden="true">↗</span></a>
+      </p>
+    </section>
+
+    <!-- ================= JOURNEY ================= -->
+    <section class="section container split" id="perjalanan" aria-labelledby="journey-title">
+      <div class="split__aside reveal">
+        <p class="eyebrow"><span class="num">03</span> — Journey</p>
+        <h2 class="h2" id="journey-title">Perjalanan belajar.</h2>
+        <p class="muted">Belum ada pengalaman kerja formal. Ini proyek dan proses belajar yang sudah saya jalani.</p>
+      </div>
+
+      <ol class="timeline split__main">
+        <li class="reveal">
+          <p class="timeline__date">2024</p>
+          <div>
+            <h3>Mulai kuliah Teknik Informatika</h3>
+            <p>Memulai belajar pemrograman secara serius di UNISKA Banjarbaru.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <p class="timeline__date">Apr — Mei 2026</p>
+          <div>
+            <h3>Pemrograman Berorientasi Objek</h3>
+            <p>Serangkaian tugas dan UTS PBO yang membangun dasar OOP.</p>
+            <p class="timeline__skills">Java · OOP</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <p class="timeline__date">Jul 2026</p>
+          <div>
+            <h3>Dua proyek UAS</h3>
+            <p>Membangun Aplikasi Bengkel Kendaraan dan HeavyRent, lalu men-deploy HeavyRent ke Railway.</p>
+            <p class="timeline__skills">Java Swing · Laravel · React · MySQL · Docker</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <p class="timeline__date">Okt 2026</p>
+          <div>
+            <h3>Proyek Laravel kelas 5C</h3>
+            <p>Mengerjakan proyek Laravel dengan Blade bersama kelas 5C.</p>
+            <p class="timeline__skills">Laravel · Blade · PHP</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <p class="timeline__date">Sekarang</p>
+          <div>
+            <h3>Konten animasi Animasic0de</h3>
+            <p>Membuat video animasi edukasi teknologi yang disusun dengan kode.</p>
+            <p class="timeline__skills">React · Remotion</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ================= EDUCATION ================= -->
+    <section class="section container" id="pendidikan" aria-labelledby="edu-title">
+      <div class="section__head reveal">
+        <p class="eyebrow"><span class="num">04</span> — Education</p>
+        <h2 class="h2" id="edu-title">Pendidikan.</h2>
+      </div>
+
+      <article class="edu reveal">
+        <p class="edu__date">2024 — Sekarang</p>
+        <div class="edu__main">
+          <h3>Universitas Islam Kalimantan Muhammad Arsyad Al Banjari</h3>
+          <p class="edu__program">S1 Teknik Informatika · UNISKA</p>
+          <p class="muted">Proyek kuliah: PBO dengan Java, aplikasi web Laravel, dan data preprocessing dengan Python.</p>
+        </div>
+        <p class="edu__place">Banjarbaru, Kalimantan Selatan</p>
+      </article>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section container" id="kontak" aria-labelledby="contact-title">
+      <div class="contact reveal">
+        <div class="contact__intro">
+          <p class="eyebrow eyebrow--light">Kontak</p>
+          <h2 class="contact__title" id="contact-title">Have a project in mind?</h2>
+          <p class="contact__sub">Let's build something meaningful.</p>
+
+          <a class="contact__mail" href="mailto:davidalmadani07@gmail.com">
+            davidalmadani07@gmail.com <span aria-hidden="true">→</span>
+          </a>
+
+          <p class="contact__phone">
+            <span>WhatsApp</span>
+            <a class="link link--light" href="https://wa.me/6282357460388" target="_blank" rel="noopener">0823-5746-0388</a>
+          </p>
+
+          <ul class="contact__links">
+            <li><a class="link link--light" href="https://github.com/davidalmadani07-wq" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a class="link link--light" href="https://instagram.com/david.almdn" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a class="link link--light" href="https://www.tiktok.com/@nouva999" target="_blank" rel="noopener">TikTok</a></li>
+          </ul>
+        </div>
+
+        <form class="form" id="contact-form">
+          <div class="field">
+            <label for="f-name">Nama</label>
+            <input id="f-name" type="text" name="name" required autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" type="email" name="email" required autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="f-msg">Pesan</label>
+            <textarea id="f-msg" name="message" rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn btn--light">Kirim pesan</button>
+          <p class="form__note">Membuka aplikasi email kamu dengan pesan yang sudah terisi.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#top" class="nav__logo">david<span>.</span></a>
+      <p class="footer__copy">© <span id="year">2026</span> M. David Almadani</p>
+      <ul class="footer__links">
+        <li><a class="link" href="https://wa.me/6282357460388" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a class="link" href="https://github.com/davidalmadani07-wq" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a class="link" href="https://instagram.com/david.almdn" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a class="link" href="https://www.tiktok.com/@nouva999" target="_blank" rel="noopener">TikTok</a></li>
+      </ul>
+      <a class="link footer__top" href="#top">Kembali ke atas <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
