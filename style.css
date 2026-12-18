@@ -353,31 +353,21 @@ strong { font-weight: 600; color: var(--text); }
 .project__links { margin-top: var(--s-5); display: flex; gap: var(--s-6); }
 .work__more { margin-top: clamp(56px, 7vw, 88px); color: var(--text-2); }
 
-/* Sampul proyek (dari data asli repo; ganti dengan screenshot bila ada) */
-.cover {
-  aspect-ratio: 16 / 11; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-5);
-  padding: clamp(24px, 4vw, 48px);
+/* Screenshot proyek dalam bingkai jendela tipis */
+.shot { position: relative; margin: 0; overflow: hidden; border-radius: var(--r-md); border: 1px solid var(--border); background: var(--surface); }
+.shot__bar {
+  display: flex; align-items: center; gap: 12px; height: 34px; padding: 0 14px;
+  background: var(--muted-bg); border-bottom: 1px solid var(--border);
 }
-.cover__title { font: 600 clamp(1.75rem, 3.4vw, 2.75rem)/1 var(--font-display); letter-spacing: -0.04em; }
-.cover__foot { font: 400 var(--fs-label)/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
-.cover--navy { background: var(--navy); color: #fff; }
-.cover--muted { background: var(--muted-bg); }
-.cover--paper { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); }
-
-.cover__routes { display: grid; gap: 10px; font: 400 clamp(.8125rem, 1.2vw, .9375rem)/1.4 var(--font-mono); color: rgba(255,255,255,.82); }
-.cover__routes b { display: inline-block; width: 4.6em; font-weight: 500; color: var(--accent-light); }
-
-.erd { display: flex; align-items: center; }
-.erd__box {
-  padding: 10px 14px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 6px;
-  font: 500 clamp(.75rem, 1.1vw, .875rem)/1 var(--font-mono);
+.shot__dots { display: inline-flex; gap: 6px; }
+.shot__dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--border-strong); }
+.shot__title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 400 var(--fs-label)/1 var(--font-mono); letter-spacing: .04em; color: var(--text-2); }
+.shot > img:not(.shot__inset) { display: block; width: 100%; height: auto; }
+.shot > .shot__inset {
+  position: absolute; right: 4%; bottom: 6%; width: 38%; height: auto;
+  border-radius: 6px; border: 1px solid var(--border-strong);
+  box-shadow: 0 12px 28px -10px rgba(38,48,68,.35);
 }
-.erd__line { flex: 1; min-width: 16px; height: 1px; background: var(--text-2); position: relative; }
-.erd__line::after { content: ""; position: absolute; right: 0; top: -3px; width: 7px; height: 7px; border: solid var(--text-2); border-width: 1px 1px 0 0; transform: rotate(45deg); }
-
-.cover__tree { font: 400 clamp(.875rem, 1.3vw, 1rem)/2 var(--font-mono); color: var(--text-body); }
-.cover__tree li::before { content: "├── "; color: var(--border-strong); }
-.cover__tree li:last-child::before { content: "└── "; }
 
 /* ---------- 9. Journey ---------- */
 .timeline { border-top: 1px solid var(--border); }
@@ -486,7 +476,7 @@ strong { font-weight: 600; color: var(--text); }
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   border: 1px solid transparent; transition: border-color var(--m-hover) var(--m-ease);
 }
-.project__media > * { transition: transform 650ms var(--m-ease); }
+.project__media .shot > img { transition: transform 650ms var(--m-ease); transform-origin: 50% 0; }
 
 /* Panah kecil pada link */
 .arrow { display: inline-block; transition: transform var(--m-hover) var(--m-ease); }
@@ -533,7 +523,7 @@ strong { font-weight: 600; color: var(--text); }
 /* Hover hanya untuk perangkat yang benar-benar punya hover */
 @media (hover: hover) and (pointer: fine) {
   .nav__link:hover::after { transform: scaleX(1); }
-  .project:hover .project__media > * { transform: scale(1.03); }
+  .project:hover .project__media .shot > img { transform: scale(1.03); }
   .project:hover .project__media::after { border-color: rgba(23, 23, 23, .22); }
   .project:hover .project__links .arrow,
   a:hover > .arrow { transform: translate(3px, -3px); }
@@ -606,10 +596,6 @@ strong { font-weight: 600; color: var(--text); }
   .hero__meta div { display: grid; grid-template-columns: 72px 1fr; gap: var(--s-4); padding: 12px 0; border-top: 1px solid var(--border); }
   .hero__meta dd { margin-top: 0; }
 
-  .cover { aspect-ratio: 4 / 3; }
-  .erd { flex-direction: column; align-items: flex-start; gap: 0; }
-  .erd__line { flex: none; min-width: 0; width: 1px; height: 18px; margin-left: 20px; }
-  .erd__line::after { display: none; }
   .project__facts div { grid-template-columns: 1fr; gap: 4px; }
 
   .timeline li { grid-template-columns: 1fr; gap: var(--s-2); padding: 22px 0; }
