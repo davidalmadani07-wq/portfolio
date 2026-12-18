@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "portfolio-one-orcin-34.vercel.app" }],
+      "destination": "https://davidalmadani.vercel.app/:path*",
+      "permanent": true
+    }
+  ]
+}
