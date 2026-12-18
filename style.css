@@ -170,14 +170,141 @@ strong { font-weight: 600; color: var(--text); }
 }
 .hero__meta dd { margin-top: 6px; font-size: var(--fs-small); font-weight: 500; }
 
-.portrait__frame {
-  position: relative; aspect-ratio: 4 / 5; overflow: hidden;
-  border-radius: var(--r-md); background: var(--muted-bg); border: 1px solid var(--border);
+
+/* ---------- 5b. Hero ID card (lanyard + drag) ---------- */
+.hero { overflow-x: clip; }
+.idstage {
+  --card-w: clamp(260px, 27vw, 330px);
+  --card-h: calc(var(--card-w) / 0.68);
+  --hang: 72px;        /* panjang tali yang terlihat di dalam area */
+  --clip: 40px;        /* tinggi pengait di atas kartu */
+  position: relative; justify-self: center; width: 100%; max-width: 460px;
+  height: calc(var(--hang) + var(--clip) + var(--card-h) + 56px);
 }
-.portrait__frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
-.portrait__caption {
-  display: flex; justify-content: space-between; gap: var(--s-4); margin-top: var(--s-3);
-  font: 400 var(--fs-label)/1.4 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-2);
+.lanyard { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.lanyard path { fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+.lanyard__edge   { stroke: #2142B3; stroke-width: 24; }
+.lanyard__face   { stroke: url(#strap-shade); stroke-width: 22; }
+.lanyard__stitch { stroke: rgba(255,255,255,.55); stroke-width: 18.5; stroke-dasharray: 3 3; }
+.lanyard__cover  { stroke: #3156D9; stroke-width: 16.5; }
+
+.idcard {
+  position: absolute; z-index: 2;
+  top: calc(var(--hang) + var(--clip)); left: calc(50% - var(--card-w) / 2);
+  width: var(--card-w); height: var(--card-h);
+  transform-origin: 50% calc(var(--clip) * -1);
+  cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+  will-change: transform; border-radius: 14px; outline: none;
+}
+.idcard.is-dragging { cursor: grabbing; }
+.idcard:focus-visible .idcard__sleeve { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* Bayangan: dua lapis, lapis "angkat" muncul saat ditarik */
+.idcard::before, .idcard::after {
+  content: ""; position: absolute; inset: 0; border-radius: 14px; pointer-events: none; z-index: -1;
+  transition: opacity 300ms var(--m-ease);
+}
+.idcard::before { box-shadow: 0 1px 2px rgba(23,23,23,.06), 0 12px 28px -10px rgba(38,48,68,.22); }
+.idcard::after  { box-shadow: 0 4px 10px rgba(23,23,23,.06), 0 32px 60px -18px rgba(38,48,68,.34); opacity: 0; }
+.idcard.is-dragging::after { opacity: 1; }
+
+/* Sleeve plastik transparan */
+.idcard__sleeve {
+  position: relative; height: 100%; padding: 7px; border-radius: 14px;
+  background: linear-gradient(160deg, rgba(255,255,255,.75), rgba(240,241,244,.45));
+  border: 1px solid rgba(38,48,68,.12);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+}
+.idcard__sleeve::after { /* kilau plastik tipis */
+  content: ""; position: absolute; inset: 7px; border-radius: 9px; pointer-events: none;
+  background: linear-gradient(115deg, rgba(255,255,255,.38) 0 18%, transparent 34%);
+}
+.idcard__slot {
+  position: absolute; top: 11px; left: calc(50% - 22px); width: 44px; height: 8px; border-radius: 99px; z-index: 1;
+  background: var(--bg); box-shadow: inset 0 1px 2px rgba(23,23,23,.25);
+}
+
+.idcard__body {
+  display: flex; flex-direction: column; height: 100%; overflow: hidden;
+  border-radius: 9px; background: var(--surface); border: 1px solid var(--border);
+}
+.idcard__head {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  padding: 26px 16px 12px; border-bottom: 1px solid var(--border);
+}
+.idcard__logo { font: 700 1rem/1 var(--font-display); letter-spacing: -0.03em; }
+.idcard__logo span { color: var(--accent); }
+.idcard__tag { font: 500 .625rem/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--text-2); }
+
+.idcard__photo {
+  position: relative; flex: 1 1 auto; min-height: 0; margin: 12px 16px 0; overflow: hidden; border-radius: 6px;
+  background: linear-gradient(180deg, #E9ECF4, #DCE2F0);
+}
+.idcard__photo img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 0; pointer-events: none;
+}
+
+.idcard__info { padding: 12px 16px 10px; }
+.idcard__name { font: 600 1.0625rem/1.2 var(--font-display); letter-spacing: -0.02em; }
+.idcard__role { margin-top: 3px; font: 500 .6875rem/1.3 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.idcard__facts { display: grid; gap: 4px; margin-top: 10px; }
+.idcard__facts div { display: grid; grid-template-columns: 82px 1fr; gap: 8px; font-size: .75rem; line-height: 1.35; white-space: nowrap; }
+.idcard__facts dt { font: 500 .5625rem/1.6 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-2); }
+.idcard__facts dd { font-weight: 500; color: var(--text); }
+
+.idcard__foot {
+  display: flex; justify-content: space-between; gap: 8px; padding: 8px 16px; white-space: nowrap;
+  background: var(--accent); color: rgba(255,255,255,.88);
+  font: 500 .5625rem/1.4 var(--font-mono); letter-spacing: .12em; text-transform: uppercase;
+}
+
+/* Pengait logam */
+.idcard__clip {
+  position: absolute; z-index: 3; left: 50%; top: calc(var(--clip) * -1); transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; pointer-events: none;
+}
+.idcard__crimp {
+  width: 26px; height: 9px; border-radius: 2px;
+  background: linear-gradient(180deg, #F4F5F7, #A9AEB8 55%, #D7DAE0);
+  box-shadow: 0 1px 1px rgba(23,23,23,.25);
+}
+.idcard__ring {
+  width: 14px; height: 12px; margin-top: -1px; border-radius: 0 0 7px 7px;
+  border: 2.5px solid #B9BDC6; border-top: 0;
+}
+.idcard__hook {
+  width: 12px; height: 26px; margin-top: -2px; border-radius: 6px 6px 5px 5px;
+  background: linear-gradient(90deg, #8E939D, #F1F2F5 45%, #B4B8C1);
+  box-shadow: 0 1px 2px rgba(23,23,23,.3), inset 0 -6px 0 -3px rgba(0,0,0,.12);
+}
+
+.idstage__hint {
+  position: absolute; z-index: 3; right: 0; bottom: 8px;
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 500 var(--fs-label)/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-2);
+  opacity: .75; transition: opacity 400ms var(--m-ease), transform 400ms var(--m-ease); pointer-events: none;
+}
+.idstage__hint.is-hidden { opacity: 0; transform: translateY(4px); }
+
+@media (max-width: 860px) {
+  .idstage { --card-w: clamp(232px, 44vw, 280px); --hang: 56px; max-width: 420px; }
+  .idstage__hint { right: 50%; transform: translateX(50%); }
+  .idstage__hint.is-hidden { transform: translate(50%, 4px); }
+}
+@media (max-width: 560px) {
+  .idstage { --card-w: min(256px, 70vw); --hang: 40px; }
+  .idcard__head { padding: 24px 12px 10px; }
+  .idcard__photo { margin: 10px 12px 0; }
+  .idcard__info { padding: 10px 12px 8px; }
+  .idcard__name { font-size: 1rem; }
+  .idcard__facts div { grid-template-columns: 66px 1fr; gap: 6px; font-size: .6875rem; }
+  .idcard__facts dt { font-size: .5rem; }
+  .idcard__foot { padding: 7px 12px; font-size: .5rem; letter-spacing: .08em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .idcard { cursor: default; touch-action: auto; }
+  .idstage__hint { display: none; }
 }
 
 /* ---------- 6. Section & layout editorial ---------- */
@@ -460,8 +587,6 @@ strong { font-weight: 600; color: var(--text); }
   .nav__menu .btn { margin-top: var(--s-5); min-height: 48px; }
 
   .hero { grid-template-columns: 1fr; gap: var(--s-7); }
-  .portrait__frame { aspect-ratio: 4 / 3; }
-  .portrait__frame img { object-position: 50% 14%; }
   .split { grid-template-columns: 1fr; gap: var(--s-7); }
   .split__aside { position: static; }
   .stack__row { grid-template-columns: 1fr; gap: var(--s-3); }
@@ -480,8 +605,6 @@ strong { font-weight: 600; color: var(--text); }
   .hero__meta { grid-template-columns: 1fr; gap: 0; margin-top: var(--s-7); padding-top: 0; border-top: 0; }
   .hero__meta div { display: grid; grid-template-columns: 72px 1fr; gap: var(--s-4); padding: 12px 0; border-top: 1px solid var(--border); }
   .hero__meta dd { margin-top: 0; }
-  .portrait__frame { aspect-ratio: 1 / 1; }
-  .portrait__frame img { object-position: 50% 12%; }
 
   .cover { aspect-ratio: 4 / 3; }
   .erd { flex-direction: column; align-items: flex-start; gap: 0; }

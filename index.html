@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="assets/portrait.webp" type="image/webp" />
+  <link rel="preload" as="image" href="assets/id-photo.webp" type="image/webp" />
   <link rel="stylesheet" href="style.css" />
   <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__revealReady)document.documentElement.classList.remove("js")},2500);</script>
 </head>
@@ -64,15 +64,62 @@
         </dl>
       </div>
 
-      <figure class="portrait intro intro--scale" style="--d: 6">
-        <div class="portrait__frame">
-          <img src="assets/portrait.webp" alt="Potret M. David Almadani mengenakan jas almamater UNISKA"
-               width="720" height="939" fetchpriority="high" />
+      <figure class="idstage intro intro--scale" style="--d: 6" aria-label="Kartu identitas developer">
+        <!-- Tali lanyard: digambar ulang oleh script.js mengikuti posisi kartu -->
+        <svg class="lanyard" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="strap-shade" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#2647BF" />
+              <stop offset=".5" stop-color="#3A62E6" />
+              <stop offset="1" stop-color="#2647BF" />
+            </linearGradient>
+            <linearGradient id="strap-fade" gradientUnits="userSpaceOnUse" x1="0" y1="-100" x2="0" y2="-10">
+              <stop offset="0" stop-color="#fff" stop-opacity="0" />
+              <stop offset="1" stop-color="#fff" stop-opacity="1" />
+            </linearGradient>
+            <mask id="strap-mask" maskUnits="userSpaceOnUse" x="-2000" y="-400" width="4000" height="2000">
+              <rect class="lanyard__fade" x="-2000" y="-400" width="4000" height="2000" fill="url(#strap-fade)" />
+            </mask>
+          </defs>
+          <g mask="url(#strap-mask)">
+            <path class="lanyard__edge" />
+            <path class="lanyard__face" />
+            <path class="lanyard__stitch" />
+            <path class="lanyard__cover" />
+          </g>
+        </svg>
+
+        <div class="idcard" tabindex="0" role="group"
+             aria-label="Kartu identitas M. David Almadani. Bisa digeser dengan mouse, sentuhan, atau tombol panah.">
+          <div class="idcard__clip" aria-hidden="true"><span class="idcard__crimp"></span><span class="idcard__ring"></span><span class="idcard__hook"></span></div>
+          <div class="idcard__sleeve">
+            <span class="idcard__slot" aria-hidden="true"></span>
+            <div class="idcard__body">
+              <div class="idcard__head">
+                <span class="idcard__logo">david<span>.</span></span>
+                <span class="idcard__tag">Developer ID</span>
+              </div>
+              <div class="idcard__photo">
+                <img src="assets/id-photo.webp" alt="Foto M. David Almadani mengenakan jas almamater UNISKA"
+                     width="560" height="700" fetchpriority="high" draggable="false" />
+              </div>
+              <div class="idcard__info">
+                <p class="idcard__name">M. David Almadani</p>
+                <p class="idcard__role">Web Developer</p>
+                <dl class="idcard__facts">
+                  <div><dt>Spesialisasi</dt><dd>Laravel Development</dd></div>
+                  <div><dt>Teknologi</dt><dd>Laravel · PHP · React</dd></div>
+                </dl>
+              </div>
+              <div class="idcard__foot" aria-hidden="true"><span>Banjarbaru, ID</span><span>Teknik Informatika</span></div>
+            </div>
+          </div>
         </div>
-        <figcaption class="portrait__caption">
-          <span>M. David Almadani</span>
-          <span>Banjarbaru, ID</span>
-        </figcaption>
+
+        <p class="idstage__hint" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="14" height="14"><path d="M9 3.5v10.2l-2.1-2a1.6 1.6 0 0 0-2.3 2.2l4.6 5.1c.8.9 1.9 1.5 3.1 1.5h3.2a4 4 0 0 0 4-4v-5.4a1.5 1.5 0 0 0-3 0v-.8a1.5 1.5 0 0 0-3 0v-.6a1.5 1.5 0 0 0-3 0V3.5a1.5 1.5 0 0 0-3 0Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Drag me around
+        </p>
       </figure>
     </section>
 

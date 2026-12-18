@@ -147,3 +147,136 @@ document.getElementById("contact-form").addEventListener("submit", (e) => {
   const body = encodeURIComponent(`${data.get("message")}\n\n— ${data.get("name")} (${data.get("email")})`);
   window.location.href = `mailto:${EMAIL_TUJUAN}?subject=${subject}&body=${body}`;
 });
+
+// ----- ID card bergantung: drag + fisika pegas + tali SVG -----
+// Motion for React tidak dipakai karena situs ini bukan React; perilakunya
+// (drag, batas elastis, kembali dengan pegas, rotasi mengikuti gerak) ditulis langsung.
+(() => {
+  const stage = document.querySelector(".idstage");
+  if (!stage) return;
+  const card = stage.querySelector(".idcard");
+  const paths = [...stage.querySelectorAll(".lanyard path")];
+  const hint = stage.querySelector(".idstage__hint");
+  const DEG = 180 / Math.PI;
+  const STRAP_ABOVE = 100; // tali berlanjut ke atas area dan memudar
+
+  let W = 0, pinX = 0, pinY = 0, anchorY = 0, L = 0, cardW = 0;
+  let x = 0, y = 0, r = 0, s = 1, vx = 0, vy = 0, vr = 0, vs = 0;
+  let minX = -120, maxX = 120;
+  let dragging = false, startPX = 0, startPY = 0, startX = 0, startY = 0, lastX = 0, lastY = 0;
+  let raf = 0, lastT = 0;
+
+  const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
+  // Batas elastis: lewat batas, gerakan diperlambat (seperti dragElastic)
+  const rubber = (v, min, max) => (v < min ? min + (v - min) * 0.22 : v > max ? max + (v - max) * 0.22 : v);
+
+  function measure() {
+    W = stage.clientWidth;
+    cardW = card.offsetWidth;
+    const clip = parseFloat(getComputedStyle(stage).getPropertyValue("--clip")) || 40;
+    pinX = W / 2;
+    pinY = card.offsetTop - clip;
+    anchorY = -STRAP_ABOVE;
+    L = pinY - anchorY;
+    render();
+  }
+
+  function strapPath() {
+    const ax = pinX, ay = anchorY, px = pinX + x, py = pinY + y;
+    const dx = px - ax, dy = py - ay, d = Math.hypot(dx, dy) || 1;
+    // Tali tidak memanjang: kalau kartu didorong mendekat, tali melengkung
+    const sag = Math.sqrt(Math.max(0, L * L - d * d)) * 0.45;
+    const side = x >= 0 ? -1 : 1;
+    const cx = (ax + px) / 2 + (-dy / d) * sag * side;
+    const cy = (ay + py) / 2 + (dx / d) * sag * side;
+    return `M${ax.toFixed(1)} ${ay.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${px.toFixed(1)} ${py.toFixed(1)}`;
+  }
+
+  function render() {
+    card.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${r.toFixed(2)}deg) scale(${s.toFixed(3)})`;
+    const d = strapPath();
+    paths.forEach((p) => p.setAttribute("d", d));
+  }
+
+  function step(t) {
+    const dt = Math.min((t - (lastT || t)) / 1000, 1 / 30) || 1 / 60;
+    lastT = t;
+
+    if (dragging) {
+      // Kecepatan dari perpindahan pointer, dihaluskan
+      vx = vx * 0.6 + ((x - lastX) / dt) * 0.4;
+      vy = vy * 0.6 + ((y - lastY) / dt) * 0.4;
+      lastX = x; lastY = y;
+    } else {
+      // Pegas kembali ke posisi awal (sedikit berayun, lalu diam)
+      vx += (-170 * x - 13 * vx) * dt;
+      vy += (-170 * y - 15 * vy) * dt;
+      x += vx * dt; y += vy * dt;
+    }
+
+    // Rotasi: kartu searah tali + sedikit tertinggal saat bergerak, maks ±18°
+    const target = clamp(-Math.atan2(x, L + y) * DEG * 0.7 + clamp(vx * 0.012, -8, 8), -18, 18);
+    vr += (260 * (target - r) - 22 * vr) * dt;
+    r += vr * dt;
+
+    const st = dragging ? 1.03 : 1;
+    vs += (300 * (st - s) - 28 * vs) * dt;
+    s += vs * dt;
+
+    render();
+
+    const settled = !dragging && Math.abs(x) < 0.05 && Math.abs(y) < 0.05 && Math.abs(vx) < 0.5 &&
+      Math.abs(vy) < 0.5 && Math.abs(r) < 0.02 && Math.abs(vr) < 0.05 && Math.abs(s - 1) < 0.0005;
+    if (settled) {
+      x = y = r = vx = vy = vr = vs = 0; s = 1; render();
+      raf = 0; lastT = 0;
+      return;
+    }
+    raf = requestAnimationFrame(step);
+  }
+  const wake = () => { if (!raf) raf = requestAnimationFrame(step); };
+  const hideHint = () => hint && hint.classList.add("is-hidden");
+
+  card.addEventListener("pointerdown", (e) => {
+    if (reduceMotion.matches || (e.pointerType === "mouse" && e.button !== 0)) return;
+    dragging = true;
+    card.setPointerCapture(e.pointerId);
+    card.classList.add("is-dragging");
+    // Batas horizontal: kartu tetap di dalam layar (sisi kiri boleh sampai tepi hero)
+    const rest = stage.getBoundingClientRect().left + W / 2 - cardW / 2;
+    const hero = stage.parentElement.getBoundingClientRect();
+    minX = Math.min(-30, hero.left + 8 - rest);
+    maxX = Math.max(30, document.documentElement.clientWidth - 12 - cardW - rest);
+    startPX = e.clientX; startPY = e.clientY; startX = x; startY = y; lastX = x; lastY = y;
+    hideHint();
+    wake();
+  });
+  card.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    x = rubber(startX + e.clientX - startPX, minX, maxX);
+    y = rubber(startY + e.clientY - startPY, -70, 120);
+  });
+  const release = () => {
+    if (!dragging) return;
+    dragging = false;
+    card.classList.remove("is-dragging");
+    vx = clamp(vx, -1400, 1400); vy = clamp(vy, -1400, 1400);
+    wake();
+  };
+  card.addEventListener("pointerup", release);
+  card.addEventListener("pointercancel", release);
+  card.addEventListener("lostpointercapture", release);
+
+  // Keyboard: tombol panah memberi dorongan kecil
+  card.addEventListener("keydown", (e) => {
+    const push = { ArrowLeft: [-520, 0], ArrowRight: [520, 0], ArrowUp: [0, -420], ArrowDown: [0, 420] }[e.key];
+    if (!push || reduceMotion.matches) return;
+    e.preventDefault();
+    vx += push[0]; vy += push[1];
+    hideHint();
+    wake();
+  });
+
+  new ResizeObserver(measure).observe(stage);
+  measure();
+})();
